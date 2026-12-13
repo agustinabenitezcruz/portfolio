@@ -1132,6 +1132,28 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .pb-img.card-img--inward { min-height: 260px; }
 
+/* INWARD como proyecto destacado */
+.work-card--featured .card-img--inward {
+  aspect-ratio: 16 / 9;
+}
+.work-card--featured .card-img--inward img {
+  width: min(70%, 560px);
+  height: auto;
+  object-fit: contain;
+}
+.project-banner--featured .card-img--inward {
+  min-height: 340px;
+}
+.project-banner--featured .card-img--inward img {
+  width: min(60%, 620px);
+  height: auto;
+}
+
+/* Imagen completa (sin recorte) en tarjetas chicas */
+.card-img--contain img {
+  object-fit: contain;
+}
+
 /* Accesibilidad: sin animaciones si el sistema lo pide */
 @media (prefers-reduced-motion: reduce) {
   .reveal, .reveal-left, .reveal-right, .reveal-scale {
