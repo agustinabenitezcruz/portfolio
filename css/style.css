@@ -1116,7 +1116,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #fafafa;
+  background-color: transparent;
 }
 .card-img--inward__link {
   display: flex;
