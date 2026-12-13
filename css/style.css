@@ -591,10 +591,6 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .work-card__desc {
   font-size: var(--text-sm);
   color: var(--clr-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 /* View all link */
@@ -1114,14 +1110,13 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 
 /* =============================================
-   INWARD — portada tipográfica (placeholder hasta tener captura)
+   INWARD — logo sobre fondo claro
    ============================================= */
 .card-img--inward {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, hsl(262, 45%, 30%) 0%, hsl(262, 40%, 42%) 60%, hsl(168, 45%, 48%) 100%);
-  min-height: 220px;
+  background-color: #fafafa;
 }
 .card-img--inward__link {
   display: flex;
@@ -1129,18 +1124,13 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   justify-content: center;
   width: 100%;
   height: 100%;
-  min-height: 220px;
 }
-.card-img--inward__url {
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  color: var(--clr-text);
-  letter-spacing: 0.02em;
-  padding: 0.4em 0.9em;
-  border: 1px solid hsla(0, 0%, 100%, 0.35);
-  border-radius: var(--r-pill);
-  background: hsla(0, 0%, 100%, 0.08);
+.card-img--inward img {
+  width: 78%;
+  height: auto;
+  object-fit: contain;
 }
+.pb-img.card-img--inward { min-height: 260px; }
 
 /* Accesibilidad: sin animaciones si el sistema lo pide */
 @media (prefers-reduced-motion: reduce) {
