@@ -323,7 +323,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 /* ── Reveal animation ─────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(12px);
   transition: opacity var(--dur-slow) var(--ease),
               transform var(--dur-slow) var(--ease);
 }
@@ -1075,20 +1075,20 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
    ============================================= */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-44px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transform: translateX(-16px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
 
 .reveal-right {
   opacity: 0;
-  transform: translateX(44px);
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  transform: translateX(16px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
 
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.93) translateY(18px);
-  transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+  transform: scale(0.97) translateY(10px);
+  transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
 }
 
 .reveal-left.is-visible,
@@ -1111,3 +1111,42 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .reveal-right.reveal-d3,
 .reveal-scale.reveal-d3 { transition-delay: 270ms; }
 
+
+
+/* =============================================
+   INWARD — portada tipográfica (placeholder hasta tener captura)
+   ============================================= */
+.card-img--inward {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, hsl(262, 45%, 30%) 0%, hsl(262, 40%, 42%) 60%, hsl(168, 45%, 48%) 100%);
+  min-height: 220px;
+}
+.card-img--inward__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+}
+.card-img--inward__url {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  color: var(--clr-text);
+  letter-spacing: 0.02em;
+  padding: 0.4em 0.9em;
+  border: 1px solid hsla(0, 0%, 100%, 0.35);
+  border-radius: var(--r-pill);
+  background: hsla(0, 0%, 100%, 0.08);
+}
+
+/* Accesibilidad: sin animaciones si el sistema lo pide */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

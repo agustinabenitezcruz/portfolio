@@ -59,7 +59,7 @@
 
           <!-- Left: text -->
           <div>
-            <p class="hero__eyebrow hero-anim-0">Diseñadora Digital</p>
+            <p class="hero__eyebrow hero-anim-0">Diseñadora Digital · San Sebastián</p>
             <h1 class="hero__title hero-anim-1">Agustina<br>Benitez Cruz</h1>
             <p class="hero__statement hero-anim-2">
               Diseño experiencias digitales que se sienten coherentes — desde la lógica de interacción hasta el último detalle visual.
@@ -149,7 +149,7 @@
         <div class="work-grid">
 
           <!-- Featured: Club de Clubes (8/12 cols) -->
-          <a href="ux-ui.html" class="work-card work-card--featured reveal-scale">
+          <a href="ux-ui.html#club-de-clubes" class="work-card work-card--featured reveal-scale">
             <div class="work-card__img">
               <img src="imagenes/clubdeclubes.png" alt="Club de Clubes — UX/UI App Design">
             </div>
@@ -160,20 +160,21 @@
             </div>
           </a>
 
-          <!-- Secondary: Go Smartex (4/12 cols) -->
-          <a href="ux-ui.html" class="work-card work-card--secondary reveal-right reveal-d1">
-            <div class="work-card__img">
-              <img src="imagenes/GOS.jpeg" alt="GO Smartex">
+          <!-- Secondary: INWARD (4/12 cols) -->
+          <a href="ux-ui.html#inward" class="work-card work-card--secondary reveal-right reveal-d1">
+            <div class="work-card__img card-img--inward">
+              <!-- Para usar una captura real: reemplazá este span por <img src="imagenes/inward.png" alt="INWARD — sitio web"> -->
+              <span class="card-img--inward__url">inwardpro.com</span>
             </div>
             <div class="work-card__info">
-              <span class="work-card__cat">Diseño Gráfico</span>
-              <h2 class="work-card__title">GO Smartex</h2>
-              <p class="work-card__desc">Generación de posteos para redes, banners y folletos para diversas marcas.</p>
+              <span class="work-card__cat">Web Design · Cliente real</span>
+              <h2 class="work-card__title">INWARD</h2>
+              <p class="work-card__desc">Rediseño y migración del sitio de una consultora de inmigración: de WordPress a un sitio programado a medida.</p>
             </div>
           </a>
 
-          <!-- Half: Neoplasticismo (6/12 cols) -->
-          <a href="ux-ui.html" class="work-card work-card--half reveal-left reveal-d1">
+          <!-- Half: Lycka (6/12 cols) -->
+          <a href="ux-ui.html#lycka" class="work-card work-card--half reveal-left reveal-d1">
             <div class="work-card__img card-img--lyka">
               <img src="imagenes/Lyka.png" alt="Lycka — Branding">
             </div>
@@ -185,7 +186,7 @@
           </a>
 
           <!-- Half: Bakú (6/12 cols) -->
-          <a href="ux-ui.html" class="work-card work-card--half reveal-right reveal-d2">
+          <a href="ux-ui.html#baku" class="work-card work-card--half reveal-right reveal-d2">
             <div class="work-card__img">
               <img src="imagenes/baku.png" alt="Bakú — Branding & Social">
             </div>
@@ -217,7 +218,7 @@
         <p class="section-label reveal">Contacto</p>
         <h2 class="contact__heading reveal-left reveal-d1">Trabajemos juntos.</h2>
         <p class="contact__sub reveal-left reveal-d2">
-          Disponible para proyectos freelance y oportunidades de trabajo. Escribime directamente.
+          Vivo en San Sebastián (Donostia) y estoy disponible para trabajar en empresa o en proyectos freelance. Escribime directamente.
         </p>
         <a href="mailto:agusbenitezc@gmail.com" class="contact__email reveal-left reveal-d3">
           agusbenitezc@gmail.com
@@ -302,7 +303,7 @@
           revealObs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     revealEls.forEach(el => revealObs.observe(el));
   </script>
 

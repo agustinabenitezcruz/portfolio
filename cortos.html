@@ -294,7 +294,7 @@
           obs.unobserve(e.target);
         }
       });
-    }, { threshold: 0.08 });
+    }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     revealEls.forEach(el => obs.observe(el));
   </script>
 
