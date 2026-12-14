@@ -1162,3 +1162,37 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
     transition: none !important;
   }
 }
+
+/* =============================================
+   BCM — portada tipográfica
+   ============================================= */
+.card-img--bcm { background-color: #f2f4ef; }
+.card-img--bcm__link {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 260px;
+  padding: var(--sp-4);
+  color: #1d1f1a;
+  text-decoration: none;
+}
+.card-img--bcm__mark {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7vw, 5rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.card-img--bcm__name {
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.card-img--bcm__tag {
+  margin-top: var(--sp-2);
+  font-size: var(--text-sm);
+  max-width: 28ch;
+  opacity: 0.85;
+}
