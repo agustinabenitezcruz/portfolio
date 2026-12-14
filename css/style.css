@@ -488,7 +488,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   color: var(--clr-text);
   line-height: 1.15;
   margin-bottom: var(--sp-4);
-  max-width: 18ch;
+  max-width: none;
 }
 
 .about__body {
