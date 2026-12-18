@@ -1343,6 +1343,11 @@ button.gallery-tile {
 .gallery-tile--narrow  { grid-column: span 4; }
 .gallery-tile--third   { grid-column: span 4; }
 .gallery-tile--half    { grid-column: span 6; }
+
+/* Mosaic hierarchy — homepage "Trabajo" grid */
+.gallery-tile--hero { grid-column: span 6; aspect-ratio: 1 / 1; }
+.gallery-tile--mid  { grid-column: span 6; aspect-ratio: 21 / 9; }
+.gallery-tile--sm   { grid-column: span 4; }
 .gallery-tile img {
   width: 100%;
   height: 100%;
@@ -1415,13 +1420,20 @@ button.gallery-tile {
   .gallery-tile--wide,
   .gallery-tile--narrow,
   .gallery-tile--half { grid-column: span 6; }
+  .gallery-tile--mid { aspect-ratio: 16 / 9; }
+  .gallery-tile--sm { grid-column: span 6; }
 }
 @media (max-width: 768px) {
   .gallery-grid { grid-template-columns: 1fr; gap: var(--sp-3); }
   .gallery-tile--wide,
   .gallery-tile--narrow,
   .gallery-tile--third,
-  .gallery-tile--half { grid-column: span 1; }
+  .gallery-tile--half,
+  .gallery-tile--hero,
+  .gallery-tile--mid,
+  .gallery-tile--sm { grid-column: span 1; }
+  .gallery-tile--hero,
+  .gallery-tile--mid { aspect-ratio: 4 / 3; }
   .gallery-tile__overlay { opacity: 1; background: linear-gradient(to top, hsla(172,40%,8%,0.6) 0%, hsla(172,40%,8%,0.05) 70%); }
 }
 @media (prefers-reduced-motion: reduce) {

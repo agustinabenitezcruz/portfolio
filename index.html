@@ -183,9 +183,10 @@
 
         <p class="section-sub reveal">Tocá un proyecto para ver el caso completo.</p>
 
-        <div class="gallery-grid gallery-grid--uniform">
+        <div class="gallery-grid">
 
-          <button type="button" class="gallery-tile reveal-scale" data-project="inward" aria-label="Ver caso: INWARD">
+          <!-- Tier 1: proyectos principales -->
+          <button type="button" class="gallery-tile gallery-tile--hero reveal-scale" data-project="inward" aria-label="Ver caso: INWARD">
             <img src="imagenes/inward-portada.jpg" alt="Sitio web de INWARD en escritorio y celular">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Web Design · Cliente real</span>
@@ -193,7 +194,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile card-img--bcm reveal" data-project="bcm" aria-label="Ver caso: BCM">
+          <button type="button" class="gallery-tile card-img--bcm gallery-tile--hero reveal" data-project="bcm" aria-label="Ver caso: BCM">
             <img src="imagenes/bcm-portada.jpg" alt="BCM — estudio freelance">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Estudio freelance</span>
@@ -201,15 +202,8 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile card-img--contain reveal" data-project="club-de-clubes" aria-label="Ver caso: Club de Clubes">
-            <img src="imagenes/clubdeclubes.png" alt="Club de Clubes — UX/UI App Design">
-            <span class="gallery-tile__overlay">
-              <span class="gallery-tile__cat">UX / UI · App Design</span>
-              <span class="gallery-tile__title">Club de Clubes</span>
-            </span>
-          </button>
-
-          <button type="button" class="gallery-tile reveal" data-project="go-smartex" aria-label="Ver caso: GO Smartex">
+          <!-- Tier 2: GO Smartex y Club de Clubes -->
+          <button type="button" class="gallery-tile gallery-tile--mid reveal" data-project="go-smartex" aria-label="Ver caso: GO Smartex">
             <img src="imagenes/GOS.jpeg" alt="GO Smartex">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Diseño gráfico · Freelance</span>
@@ -217,7 +211,16 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile card-img--lyka reveal" data-project="lycka" aria-label="Ver caso: Lycka">
+          <button type="button" class="gallery-tile card-img--contain gallery-tile--mid reveal" data-project="club-de-clubes" aria-label="Ver caso: Club de Clubes">
+            <img src="imagenes/clubdeclubes.png" alt="Club de Clubes — UX/UI App Design">
+            <span class="gallery-tile__overlay">
+              <span class="gallery-tile__cat">UX / UI · App Design</span>
+              <span class="gallery-tile__title">Club de Clubes</span>
+            </span>
+          </button>
+
+          <!-- Tier 3: el resto -->
+          <button type="button" class="gallery-tile card-img--lyka gallery-tile--sm reveal" data-project="lycka" aria-label="Ver caso: Lycka">
             <img src="imagenes/Lyka.png" alt="Lycka — Branding">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Branding</span>
@@ -225,7 +228,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="buenas-vibras" aria-label="Ver caso: Buenas Vibras">
+          <button type="button" class="gallery-tile gallery-tile--sm reveal" data-project="buenas-vibras" aria-label="Ver caso: Buenas Vibras">
             <img src="imagenes/BuenasVibras.png" alt="Buenas Vibras">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Diseño gráfico · Identidad TV</span>
@@ -233,7 +236,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="baku" aria-label="Ver caso: Bakú">
+          <button type="button" class="gallery-tile gallery-tile--sm reveal" data-project="baku" aria-label="Ver caso: Bakú">
             <img src="imagenes/baku.png" alt="Bakú — Branding & Social">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Branding · Social Media</span>
@@ -241,7 +244,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="neoplasticismo" aria-label="Ver caso: Neoplasticismo">
+          <button type="button" class="gallery-tile gallery-tile--half reveal" data-project="neoplasticismo" aria-label="Ver caso: Neoplasticismo">
             <img src="imagenes/neoplasticismo.png" alt="Neoplasticismo">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Web Design · Base de datos</span>
@@ -249,7 +252,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="dragon-dorado" aria-label="Ver caso: El Dragón Dorado">
+          <button type="button" class="gallery-tile gallery-tile--half reveal" data-project="dragon-dorado" aria-label="Ver caso: El Dragón Dorado">
             <img src="imagenes/dragondorado.png" alt="El Dragón Dorado">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Web Design · Concepto</span>
