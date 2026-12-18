@@ -1357,10 +1357,10 @@ button.gallery-tile {
   transition: transform 0.9s var(--ease);
 }
 .gallery-tile.card-img--contain img,
-.gallery-tile.card-img--lyka img { object-fit: cover; padding: 0; transform: scale(1.7); }
-.gallery-tile.card-img--lyka img { transform: scale(1.5); }
-.gallery-tile.card-img--contain:hover img { transform: scale(1.76); }
-.gallery-tile.card-img--lyka:hover img { transform: scale(1.56); }
+.gallery-tile.card-img--lyka img { object-fit: cover; padding: 0; transform: scale(1.25); }
+.gallery-tile.card-img--lyka img { transform: scale(1.15); }
+.gallery-tile.card-img--contain:hover img { transform: scale(1.31); }
+.gallery-tile.card-img--lyka:hover img { transform: scale(1.21); }
 .gallery-tile:hover img { transform: scale(1.06); }
 
 .gallery-tile__overlay {
