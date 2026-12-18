@@ -137,37 +137,6 @@
           </p>
         </div>
 
-        <p class="about__skills-label reveal-left reveal-d3">Disciplinas</p>
-        <div class="tag-list reveal-left reveal-d3">
-          <span class="tag">UX Research</span>
-          <span class="tag">Prototipado (Figma)</span>
-          <span class="tag">Diseño gráfico</span>
-          <span class="tag">Branding</span>
-          <span class="tag">Marketing digital</span>
-          <span class="tag">Diseño web</span>
-          <span class="tag">Edición de sonido</span>
-        </div>
-
-        <div class="creds-grid reveal-left reveal-d3">
-          <div class="creds-col">
-            <h3>Habilidades</h3>
-            <ul class="creds-list">
-              <li>UX Research &amp; Prototipado (Figma)</li>
-              <li>Diseño gráfico &amp; branding</li>
-              <li>Edición y diseño sonoro</li>
-              <li>Marketing digital &amp; contenido</li>
-            </ul>
-          </div>
-          <div class="creds-col">
-            <h3>Certificados</h3>
-            <ul class="creds-list">
-              <li>2026 — Marketing Digital Specialization, Universidad Austral (Coursera)</li>
-              <li>2026 — UI/UX Design Specialization, CalArts (Coursera)</li>
-              <li>2026 — Graphic Design Elements for Non-Designers, Univ. of Colorado Boulder (Coursera)</li>
-              <li>2020 — Cameras, Exposure, and Photography, Michigan State University (Coursera)</li>
-            </ul>
-          </div>
-        </div>
           </div>
           <aside class="photo-mosaic" aria-label="Fotos de viajes y rodajes">
             <img src="imagenes/galeria/foto-01.jpg" width="360" height="640" alt="" loading="lazy">
@@ -223,6 +192,39 @@
             <img src="imagenes/galeria/foto-52.jpg" width="554" height="640" alt="" loading="lazy">
             <img src="imagenes/galeria/foto-53.jpg" width="640" height="462" alt="" loading="lazy">
           </aside>
+        </div>
+        <div class="about__extra">
+        <p class="about__skills-label reveal-left reveal-d3">Disciplinas</p>
+        <div class="tag-list reveal-left reveal-d3">
+          <span class="tag">UX Research</span>
+          <span class="tag">Prototipado (Figma)</span>
+          <span class="tag">Diseño gráfico</span>
+          <span class="tag">Branding</span>
+          <span class="tag">Marketing digital</span>
+          <span class="tag">Diseño web</span>
+          <span class="tag">Edición de sonido</span>
+        </div>
+
+        <div class="creds-grid reveal-left reveal-d3">
+          <div class="creds-col">
+            <h3>Habilidades</h3>
+            <ul class="creds-list">
+              <li>UX Research &amp; Prototipado (Figma)</li>
+              <li>Diseño gráfico &amp; branding</li>
+              <li>Edición y diseño sonoro</li>
+              <li>Marketing digital &amp; contenido</li>
+            </ul>
+          </div>
+          <div class="creds-col">
+            <h3>Certificados</h3>
+            <ul class="creds-list">
+              <li>2026 — Marketing Digital Specialization, Universidad Austral (Coursera)</li>
+              <li>2026 — UI/UX Design Specialization, CalArts (Coursera)</li>
+              <li>2026 — Graphic Design Elements for Non-Designers, Univ. of Colorado Boulder (Coursera)</li>
+              <li>2020 — Cameras, Exposure, and Photography, Michigan State University (Coursera)</li>
+            </ul>
+          </div>
+        </div>
         </div>
       </div>
     </section>
@@ -817,6 +819,28 @@
         [imgs[i], imgs[j]] = [imgs[j], imgs[i]];
       }
       imgs.forEach(el => m.appendChild(el));
+    })();
+
+    // Ajusta la altura de las fotos para que el mosaico llegue hasta el final del texto
+    (function () {
+      const m = document.querySelector('.photo-mosaic');
+      const main = document.querySelector('.about__main');
+      if (!m || !main) return;
+      const imgs = m.querySelectorAll('img');
+      function fit() {
+        if (window.matchMedia('(max-width: 960px)').matches) { imgs.forEach(i => i.style.height = ''); return; }
+        const target = main.offsetHeight;
+        let lo = 30, hi = 200;
+        for (let n = 0; n < 12; n++) {
+          const mid = (lo + hi) / 2;
+          imgs.forEach(i => i.style.height = mid + 'px');
+          if (m.offsetHeight <= target) lo = mid; else hi = mid;
+        }
+        imgs.forEach(i => i.style.height = lo + 'px');
+      }
+      fit();
+      window.addEventListener('resize', fit);
+      window.addEventListener('load', fit);
     })();
   </script>
 

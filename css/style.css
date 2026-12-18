@@ -1573,8 +1573,7 @@ body.modal-open { overflow: hidden; }
   justify-content: center;
   align-content: flex-start;
   gap: 6px;
-  position: sticky;
-  top: 96px;
+  align-self: start;
 }
 .photo-mosaic img {
   height: 76px;
@@ -1600,3 +1599,9 @@ body.modal-open { overflow: hidden; }
 @media (hover: none) {
   .photo-mosaic img:hover { transform: none; box-shadow: none; }
 }
+
+/* Sobre mí: bloque inferior centrado en la página */
+.about__extra { margin-top: var(--sp-8); text-align: center; }
+.about__extra .tag-list { justify-content: center; }
+.about__extra .creds-grid { margin-inline: auto; max-width: 860px; text-align: left; }
+.about__extra .creds-col { justify-self: center; width: 100%; }
