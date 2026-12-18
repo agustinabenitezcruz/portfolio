@@ -1547,3 +1547,46 @@ body.modal-open { overflow: hidden; }
   .modal__img { min-height: 200px; }
   .modal__body { padding: var(--sp-6); }
 }
+
+
+/* =============================================
+   SOBRE MÍ — mosaico de fotos
+   ============================================= */
+.about__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 46%);
+  gap: var(--sp-8);
+  align-items: start;
+}
+.photo-mosaic {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  position: sticky;
+  top: 96px;
+}
+.photo-mosaic img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 4px;
+  position: relative;
+  z-index: 0;
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.photo-mosaic img:hover {
+  transform: scale(1.5);
+  z-index: 5;
+  box-shadow: 0 12px 32px hsla(172, 50%, 8%, 0.3);
+}
+@media (max-width: 960px) {
+  .about__layout { grid-template-columns: 1fr; }
+  .photo-mosaic { position: static; grid-template-columns: repeat(8, 1fr); margin-top: var(--sp-6); }
+}
+@media (max-width: 560px) {
+  .photo-mosaic { grid-template-columns: repeat(5, 1fr); }
+}
+@media (hover: none) {
+  .photo-mosaic img:hover { transform: none; box-shadow: none; }
+}
