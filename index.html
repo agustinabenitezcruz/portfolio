@@ -336,9 +336,10 @@
         <p class="section-label reveal">Audiovisual</p>
         <p class="section-sub reveal">Trabajo de antes del giro hacia el diseño digital — dirección, sonido y montaje. Tocá uno para ver más.</p>
 
-        <div class="gallery-grid gallery-grid--uniform">
+        <div class="carousel" id="av-carousel">
+          <div class="carousel__track">
 
-          <button type="button" class="gallery-tile reveal-scale" data-project="el-juicio" aria-label="Ver caso: El Juicio">
+          <button type="button" class="gallery-tile" data-project="el-juicio" aria-label="Ver caso: El Juicio">
             <img src="imagenes/elJuicio.png" alt="El Juicio — Cortometraje 360°">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Dirección · 360°</span>
@@ -346,7 +347,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="arte-del-encuentro" aria-label="Ver caso: El arte del encuentro">
+          <button type="button" class="gallery-tile" data-project="arte-del-encuentro" aria-label="Ver caso: El arte del encuentro">
             <img src="imagenes/elArteDelEncuentro.png" alt="El arte del encuentro">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Sonido directo · Foley</span>
@@ -354,7 +355,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="peleas-en-ciclos" aria-label="Ver caso: Peleas en ciclos">
+          <button type="button" class="gallery-tile" data-project="peleas-en-ciclos" aria-label="Ver caso: Peleas en ciclos">
             <img src="imagenes/peleasEnCiclos.png" alt="Peleas en ciclos">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Plano secuencia</span>
@@ -362,7 +363,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="melody" aria-label="Ver caso: Melody">
+          <button type="button" class="gallery-tile" data-project="melody" aria-label="Ver caso: Melody">
             <img src="imagenes/melody.png" alt="Melody">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Arte · Sonido · UI</span>
@@ -370,7 +371,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="zero" aria-label="Ver caso: Zero">
+          <button type="button" class="gallery-tile" data-project="zero" aria-label="Ver caso: Zero">
             <img src="imagenes/Zero.png" alt="Zero">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Sonidista · Festival</span>
@@ -378,7 +379,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="por-favor-basta" aria-label="Ver caso: Por favor, basta">
+          <button type="button" class="gallery-tile" data-project="por-favor-basta" aria-label="Ver caso: Por favor, basta">
             <img src="imagenes/porfavorbasta.png" alt="Por favor, basta">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Sonido experimental</span>
@@ -386,7 +387,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="microorganismos" aria-label="Ver caso: Microorganismos">
+          <button type="button" class="gallery-tile" data-project="microorganismos" aria-label="Ver caso: Microorganismos">
             <img src="imagenes/microorganismos.png" alt="Microorganismos">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Composición generativa</span>
@@ -394,7 +395,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="menos-a-la-distancia" aria-label="Ver caso: Menos a la distancia">
+          <button type="button" class="gallery-tile" data-project="menos-a-la-distancia" aria-label="Ver caso: Menos a la distancia">
             <img src="imagenes/menosaladistancia.png" alt="Menos a la distancia">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Edición de sonido · Foley</span>
@@ -402,7 +403,7 @@
             </span>
           </button>
 
-          <button type="button" class="gallery-tile reveal" data-project="covid-19" aria-label="Ver caso: COVID-19">
+          <button type="button" class="gallery-tile" data-project="covid-19" aria-label="Ver caso: COVID-19">
             <img src="imagenes/covid.png" alt="COVID-19">
             <span class="gallery-tile__overlay">
               <span class="gallery-tile__cat">Edición de sonido</span>
@@ -410,6 +411,7 @@
             </span>
           </button>
 
+          </div>
         </div>
       </div>
     </section>
@@ -546,7 +548,18 @@
 
     // ── Cursor-follow "Ver" bubble on gallery tiles ──
     (function () {
-      const tiles = document.querySelectorAll('.gallery-tile');
+      // Carrusel audiovisual: duplica las tarjetas para un loop continuo
+    (function () {
+      const track = document.querySelector('.carousel__track');
+      if (!track) return;
+      Array.from(track.children).forEach((el) => {
+        const c = el.cloneNode(true);
+        c.setAttribute('aria-hidden', 'true');
+        c.tabIndex = -1;
+        track.appendChild(c);
+      });
+    })();
+    const tiles = document.querySelectorAll('.gallery-tile');
       if (!tiles.length || window.matchMedia('(hover: none)').matches) return;
       const bubble = document.createElement('div');
       bubble.className = 'cursor-bubble';

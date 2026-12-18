@@ -1605,3 +1605,32 @@ body.modal-open { overflow: hidden; }
 .about__extra .tag-list { justify-content: center; }
 .about__extra .creds-grid { margin-inline: auto; max-width: 860px; text-align: left; }
 .about__extra .creds-col { justify-self: center; width: 100%; }
+
+/* Carrusel audiovisual (loop continuo) */
+.carousel {
+  overflow: hidden;
+  margin-inline: calc(var(--sp-6) * -1);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%);
+}
+.carousel__track {
+  display: flex;
+  width: max-content;
+  animation: carouselScroll 55s linear infinite;
+  will-change: transform;
+}
+.carousel:hover .carousel__track,
+.carousel:focus-within .carousel__track { animation-play-state: paused; }
+.carousel .gallery-tile {
+  flex: 0 0 clamp(240px, 26vw, 340px);
+  aspect-ratio: 16 / 9;
+  margin-right: var(--gap);
+}
+@keyframes carouselScroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .carousel { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .carousel__track { animation: none; }
+}
