@@ -296,6 +296,44 @@
       });
     }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     revealEls.forEach(el => obs.observe(el));
+
+    // ── Nav: hide on scroll down, show on scroll up ──
+    (function () {
+      const header = document.querySelector('.site-header');
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY && y > 140) header.classList.add('nav-hidden');
+        else header.classList.remove('nav-hidden');
+        lastY = y;
+      }, { passive: true });
+    })();
+
+    // ── Cursor-follow "Ver" bubble on project/film tiles ──
+    (function () {
+      const tiles = document.querySelectorAll('.gallery-tile, .film-card');
+      if (!tiles.length || window.matchMedia('(hover: none)').matches) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'cursor-bubble';
+      bubble.textContent = 'Ver';
+      document.body.appendChild(bubble);
+      let tx = 0, ty = 0, bx = 0, by = 0, raf = null;
+      function loop() {
+        bx += (tx - bx) * 0.22;
+        by += (ty - by) * 0.22;
+        bubble.style.left = bx + 'px';
+        bubble.style.top = by + 'px';
+        raf = requestAnimationFrame(loop);
+      }
+      window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+      tiles.forEach((tile) => {
+        tile.addEventListener('mouseenter', () => {
+          bubble.classList.add('is-active');
+          if (!raf) loop();
+        });
+        tile.addEventListener('mouseleave', () => bubble.classList.remove('is-active'));
+      });
+    })();
   </script>
 
 </body>

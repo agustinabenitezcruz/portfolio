@@ -2,19 +2,20 @@
    DESIGN TOKENS — Warm Grid System (Editorial)
    ============================================= */
 :root {
-  /* Colors — Warm Teal + Terracotta */
-  --clr-bg:          hsl(172, 40%, 26%);
-  --clr-surface:     hsl(172, 38%, 33%);
-  --clr-card:        hsl(172, 30%, 41%);
-  --clr-card-hover:  hsl(172, 28%, 47%);
-  --clr-accent:       hsl(18, 85%, 78%);
-  --clr-accent-light: hsl(18, 90%, 84%);
-  --clr-accent-btn:   hsl(16, 70%, 50%);
-  --clr-accent-dim:   hsla(18, 85%, 78%, 0.15);
-  --clr-accent-glow:  hsla(18, 85%, 78%, 0.30);
-  --clr-text:        hsl(0, 0%, 96%);
-  --clr-muted:       hsl(172, 20%, 78%);
-  --clr-border:      hsla(172, 30%, 70%, 0.20);
+  /* Colors — White + Teal (brand) + Terracotta (accent) */
+  --clr-bg:          hsl(60, 20%, 99%);
+  --clr-surface:     hsl(150, 22%, 96%);
+  --clr-card:        hsl(150, 22%, 96%);
+  --clr-card-hover:  hsl(150, 20%, 92%);
+  --clr-teal:        hsl(172, 48%, 24%);
+  --clr-accent:       hsl(16, 80%, 40%);
+  --clr-accent-light: hsl(16, 75%, 36%);
+  --clr-accent-btn:   hsl(16, 75%, 38%);
+  --clr-accent-dim:   hsla(16, 80%, 40%, 0.10);
+  --clr-accent-glow:  hsla(16, 80%, 40%, 0.22);
+  --clr-text:        hsl(172, 35%, 13%);
+  --clr-muted:       hsl(172, 12%, 38%);
+  --clr-border:      hsla(172, 25%, 25%, 0.14);
 
   /* Typography */
   --font-display: 'Amarante', serif;
@@ -96,8 +97,16 @@ ul, ol { list-style: none; }
 button { background: none; border: none; cursor: pointer; font: inherit; }
 
 /* =============================================
-   AMBIENT BLOBS (dialed down — editorial restraint)
+   AMBIENT BLOBS — hidden on the white/editorial theme
+   (kept in the stylesheet, just switched off, in case
+   a future version wants them back)
    ============================================= */
+.blobs,
+.bg-blobs,
+.s-shape-wrap {
+  display: none !important;
+}
+
 .blobs {
   position: fixed;
   inset: 0;
@@ -166,7 +175,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--sp-6);
-  background: hsla(172, 43%, 17%, 0.55);
+  background: hsla(60, 20%, 99%, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--clr-border);
@@ -453,7 +462,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   justify-content: center;
   font-family: var(--font-display);
   font-size: clamp(52px, 10vw, 80px);
-  color: var(--clr-text);
+  color: hsl(0, 0%, 98%);
   opacity: 0;
   transition: opacity 0.55s var(--ease);
 }
@@ -541,6 +550,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   flex-shrink: 0;
   border-radius: var(--r-md);
   background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
 }
 .work-card__img img {
   width: 100%;
@@ -643,6 +653,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   overflow: hidden;
   margin-bottom: var(--sp-8);
   background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
 }
 .pb-img img {
   width: 100%;
@@ -770,6 +781,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   overflow: hidden;
   border-radius: var(--r-md);
   background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
 }
 .film-card__img img {
   width: 100%;

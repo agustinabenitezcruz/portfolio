@@ -61,10 +61,59 @@
     </div>
 
     <!-- ══════════════════════════════════════════
-         PROJECTS
+         GALLERY — todos los proyectos, vista rápida
+    ══════════════════════════════════════════ -->
+    <section class="section" style="padding-top: 0; padding-bottom: var(--sp-8);">
+      <div class="container">
+        <p class="section-label reveal">Todos los proyectos — tocá uno para ver el caso completo</p>
+        <div class="gallery-grid">
+          <a href="#inward" class="gallery-tile gallery-tile--wide reveal-scale" aria-label="INWARD — Web Design">
+            <img src="imagenes/inward-portada.jpg" alt="INWARD">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Web Design · Cliente real</span><span class="gallery-tile__title">INWARD</span></span>
+          </a>
+          <a href="#bcm" class="gallery-tile card-img--bcm gallery-tile--narrow reveal" aria-label="BCM — Estudio freelance">
+            <img src="imagenes/bcm-portada.jpg" alt="BCM">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Estudio freelance</span><span class="gallery-tile__title">BCM</span></span>
+          </a>
+          <a href="#club-de-clubes" class="gallery-tile card-img--contain gallery-tile--third reveal" aria-label="Club de Clubes">
+            <img src="imagenes/clubdeclubes.png" alt="Club de Clubes">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">UX / UI · App Design</span><span class="gallery-tile__title">Club de Clubes</span></span>
+          </a>
+          <a href="#go-smartex" class="gallery-tile gallery-tile--third reveal" aria-label="GO Smartex">
+            <img src="imagenes/GOS.jpeg" alt="GO Smartex">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Diseño gráfico · Freelance</span><span class="gallery-tile__title">GO Smartex</span></span>
+          </a>
+          <a href="#lycka" class="gallery-tile card-img--lyka gallery-tile--third reveal" aria-label="Lycka">
+            <img src="imagenes/Lyka.png" alt="Lycka">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Branding</span><span class="gallery-tile__title">Lycka</span></span>
+          </a>
+          <a href="#buenas-vibras" class="gallery-tile gallery-tile--half reveal" aria-label="Buenas Vibras">
+            <img src="imagenes/BuenasVibras.png" alt="Buenas Vibras">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Diseño gráfico · Identidad TV</span><span class="gallery-tile__title">Buenas Vibras</span></span>
+          </a>
+          <a href="#baku" class="gallery-tile gallery-tile--half reveal" aria-label="Bakú">
+            <img src="imagenes/baku.png" alt="Bakú">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Branding · Social Media</span><span class="gallery-tile__title">Bakú</span></span>
+          </a>
+          <a href="#neoplasticismo" class="gallery-tile gallery-tile--half reveal" aria-label="Neoplasticismo">
+            <img src="imagenes/neoplasticismo.png" alt="Neoplasticismo">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Web Design · Base de datos</span><span class="gallery-tile__title">Neoplasticismo</span></span>
+          </a>
+          <a href="#dragon-dorado" class="gallery-tile gallery-tile--half reveal" aria-label="El Dragón Dorado">
+            <img src="imagenes/dragondorado.png" alt="El Dragón Dorado">
+            <span class="gallery-tile__overlay"><span class="gallery-tile__cat">Web Design · Concepto</span><span class="gallery-tile__title">El Dragón Dorado</span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════
+         PROJECTS — casos completos
     ══════════════════════════════════════════ -->
     <section class="section" id="proyectos" style="padding-top: 0;">
       <div class="container">
+        <div class="divider"></div>
+        <p class="section-label reveal">Casos en detalle</p>
 
         <div class="projects-list">
 
@@ -320,6 +369,44 @@
       });
     }, { threshold: 0, rootMargin: '0px 0px 15% 0px' });
     revealEls.forEach(el => obs.observe(el));
+
+    // ── Nav: hide on scroll down, show on scroll up ──
+    (function () {
+      const header = document.querySelector('.site-header');
+      let lastY = window.scrollY;
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (y > lastY && y > 140) header.classList.add('nav-hidden');
+        else header.classList.remove('nav-hidden');
+        lastY = y;
+      }, { passive: true });
+    })();
+
+    // ── Cursor-follow "Ver" bubble on gallery tiles ──
+    (function () {
+      const tiles = document.querySelectorAll('.gallery-tile');
+      if (!tiles.length || window.matchMedia('(hover: none)').matches) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'cursor-bubble';
+      bubble.textContent = 'Ver';
+      document.body.appendChild(bubble);
+      let tx = 0, ty = 0, bx = 0, by = 0, raf = null;
+      function loop() {
+        bx += (tx - bx) * 0.22;
+        by += (ty - by) * 0.22;
+        bubble.style.left = bx + 'px';
+        bubble.style.top = by + 'px';
+        raf = requestAnimationFrame(loop);
+      }
+      window.addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; });
+      tiles.forEach((tile) => {
+        tile.addEventListener('mouseenter', () => {
+          bubble.classList.add('is-active');
+          if (!raf) loop();
+        });
+        tile.addEventListener('mouseleave', () => bubble.classList.remove('is-active'));
+      });
+    })();
   </script>
 
 </body>
