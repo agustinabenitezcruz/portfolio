@@ -2,24 +2,24 @@
    DESIGN TOKENS — Warm Grid System (Editorial)
    ============================================= */
 :root {
-  /* Colors — White + Teal (brand) + Terracotta (accent) */
+  /* Colors — White + Teal (brand) + Verde Agua (accent) */
   --clr-bg:          hsl(60, 20%, 99%);
   --clr-surface:     hsl(150, 22%, 96%);
   --clr-card:        hsl(150, 22%, 96%);
   --clr-card-hover:  hsl(150, 20%, 92%);
   --clr-teal:        hsl(172, 48%, 24%);
-  --clr-accent:       hsl(16, 80%, 40%);
-  --clr-accent-light: hsl(16, 75%, 36%);
-  --clr-accent-btn:   hsl(16, 75%, 38%);
-  --clr-accent-dim:   hsla(16, 80%, 40%, 0.10);
-  --clr-accent-glow:  hsla(16, 80%, 40%, 0.22);
+  --clr-accent:       hsl(170, 60%, 30%);
+  --clr-accent-light: hsl(170, 58%, 26%);
+  --clr-accent-btn:   hsl(170, 58%, 28%);
+  --clr-accent-dim:   hsla(170, 60%, 30%, 0.10);
+  --clr-accent-glow:  hsla(170, 60%, 30%, 0.22);
   --clr-text:        hsl(172, 35%, 13%);
   --clr-muted:       hsl(172, 12%, 38%);
   --clr-border:      hsla(172, 25%, 25%, 0.14);
 
-  /* Typography */
-  --font-display: 'Amarante', serif;
-  --font-label:   'Bebas Neue', sans-serif;
+  /* Typography — minimal pairing */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-label:   'Inter', sans-serif;
   --font-body:    'Inter', sans-serif;
 
   /* Type Scale (fluid) */
@@ -291,12 +291,13 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   z-index: 1;
 }
 
-/* Section label (Bebas Neue + accent line) */
+/* Section label (tracked uppercase + accent line) */
 .section-label {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: clamp(0.75rem, 1.4vw, 0.875rem);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -383,8 +384,25 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   max-width: 68ch;
 }
 
+.hero__photo {
+  justify-self: end;
+  max-width: 400px;
+  width: 100%;
+  border-radius: var(--r-xl);
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+}
+.hero__photo img {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .hero__eyebrow {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: clamp(0.8rem, 1.2vw, 0.95rem);
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -394,6 +412,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .hero__title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-4xl);
   line-height: 0.92;
   letter-spacing: -0.01em;
@@ -443,6 +462,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   align-items: center;
   gap: 6px;
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -460,6 +480,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
    ============================================= */
 .about__heading {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-2xl);
   color: var(--clr-text);
   line-height: 1.1;
@@ -477,6 +498,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .about__skills-label {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -495,6 +517,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .creds-col h3 {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.75rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -588,6 +611,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .work-card__cat {
   display: block;
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -597,6 +621,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .work-card__title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-xl);
   color: var(--clr-text);
   line-height: 1.2;
@@ -690,6 +715,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .pb-label {
   display: block;
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.78rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -702,6 +728,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .pb-title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-3xl);
   line-height: 0.98;
   color: var(--clr-text);
@@ -744,6 +771,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .page-hero__eyebrow {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
@@ -752,6 +780,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .page-hero__title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-3xl);
   color: var(--clr-text);
   line-height: 1.0;
@@ -811,6 +840,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 .film-card__role {
   display: block;
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -819,6 +849,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .film-card__title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-lg);
   color: var(--clr-text);
   margin-bottom: var(--sp-2);
@@ -836,6 +867,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .contact__heading {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-3xl);
   color: var(--clr-text);
   line-height: 1.0;
@@ -852,6 +884,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   align-items: center;
   gap: var(--sp-2);
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-xl);
   color: var(--clr-accent);
   border-bottom: 2px solid transparent;
@@ -873,6 +906,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .footer__name {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-base);
   color: var(--clr-muted);
 }
@@ -907,6 +941,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
     text-align: left;
   }
   .hero__statement { max-width: 100%; }
+  .hero__photo { justify-self: start; max-width: 280px; }
 
   .work-card--featured  { grid-column: span 12; }
   .work-card--secondary { grid-column: span 6; }
@@ -1194,12 +1229,14 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .card-img--bcm__mark {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: clamp(3rem, 7vw, 5rem);
   line-height: 1;
   letter-spacing: 0.02em;
 }
 .card-img--bcm__name {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -1240,6 +1277,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .marquee__item {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1306,6 +1344,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 
 .gallery-tile__cat {
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.68rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -1314,6 +1353,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
 }
 .gallery-tile__title {
   font-family: var(--font-display);
+  font-weight: 500;
   font-size: var(--text-lg);
   color: hsl(0, 0%, 97%);
   line-height: 1.1;
@@ -1334,6 +1374,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   background: var(--clr-accent);
   color: hsl(0, 0%, 98%);
   font-family: var(--font-label);
+  font-weight: 600;
   font-size: 0.72rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
