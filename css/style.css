@@ -7,9 +7,11 @@
   --clr-surface:     hsl(172, 38%, 33%);
   --clr-card:        hsl(172, 30%, 41%);
   --clr-card-hover:  hsl(172, 28%, 47%);
-  --clr-accent:      hsl(18, 72%, 65%);
-  --clr-accent-dim:  hsla(18, 72%, 65%, 0.15);
-  --clr-accent-glow: hsla(18, 72%, 65%, 0.26);
+  --clr-accent:       hsl(18, 85%, 78%);
+  --clr-accent-light: hsl(18, 90%, 84%);
+  --clr-accent-btn:   hsl(16, 70%, 50%);
+  --clr-accent-dim:   hsla(18, 85%, 78%, 0.15);
+  --clr-accent-glow:  hsla(18, 85%, 78%, 0.30);
   --clr-text:        hsl(0, 0%, 96%);
   --clr-muted:       hsl(172, 20%, 78%);
   --clr-border:      hsla(172, 30%, 70%, 0.20);
@@ -226,7 +228,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   color: var(--clr-text);
 }
 .lang-toggle-btn.active {
-  background: var(--clr-accent);
+  background: var(--clr-accent-btn);
   color: hsl(0, 0%, 97%);
 }
 
@@ -405,7 +407,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: hsl(0, 0%, 97%);
-  background: var(--clr-accent);
+  background: var(--clr-accent-btn);
   border-radius: var(--r-pill);
   padding: 14px 30px;
   transition: transform var(--dur-base) var(--ease-spring),
@@ -576,7 +578,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   margin-bottom: var(--sp-1);
 }
 
@@ -689,7 +691,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   font-size: 0.72rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   margin-bottom: var(--sp-2);
 }
 .pb-title {
@@ -712,13 +714,13 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.05em;
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   border-bottom: 1px solid transparent;
   padding-bottom: 2px;
   transition: border-color var(--dur-base) var(--ease),
               gap var(--dur-base) var(--ease-spring);
 }
-.pb-link:hover { border-bottom-color: var(--clr-accent); gap: 11px; }
+.pb-link:hover { border-bottom-color: var(--clr-accent-light); gap: 11px; }
 .pb-link::after { content: '→'; }
 .pb-link + .pb-link { margin-left: var(--sp-4); }
 
@@ -794,7 +796,7 @@ button { background: none; border: none; cursor: pointer; font: inherit; }
   font-size: 0.7rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--clr-accent);
+  color: var(--clr-accent-light);
   margin-bottom: var(--sp-1);
 }
 .film-card__title {
