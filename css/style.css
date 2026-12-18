@@ -1568,16 +1568,17 @@ body.modal-open { overflow: hidden; }
   align-items: start;
 }
 .photo-mosaic {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-content: flex-start;
   gap: 6px;
   position: sticky;
   top: 96px;
 }
 .photo-mosaic img {
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  object-fit: cover;
+  height: 76px;
+  width: auto;
   display: block;
   border-radius: 4px;
   position: relative;
@@ -1585,16 +1586,16 @@ body.modal-open { overflow: hidden; }
   transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
 }
 .photo-mosaic img:hover {
-  transform: scale(1.5);
+  transform: scale(1.8);
   z-index: 5;
   box-shadow: 0 12px 32px hsla(172, 50%, 8%, 0.3);
 }
 @media (max-width: 960px) {
   .about__layout { grid-template-columns: 1fr; }
-  .photo-mosaic { position: static; grid-template-columns: repeat(8, 1fr); margin-top: var(--sp-6); }
+  .photo-mosaic { position: static; margin-top: var(--sp-6); }
 }
 @media (max-width: 560px) {
-  .photo-mosaic { grid-template-columns: repeat(5, 1fr); }
+  .photo-mosaic img { height: 56px; }
 }
 @media (hover: none) {
   .photo-mosaic img:hover { transform: none; box-shadow: none; }
